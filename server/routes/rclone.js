@@ -270,7 +270,8 @@ Wants=network-online.target
 Type=notify
 ExecStartPre=/bin/mkdir -p "${mp}"
 ExecStart=${RCLONE} mount "${target}" "${mp}" ${opts.join(' ')}
-ExecStop=${FUSERMOUNT} -uz "${mp}"
+# rclone si smonta da solo con SIGTERM; dopo l'uscita si ripulisce un eventuale mount rimasto appeso
+ExecStopPost=-${FUSERMOUNT} -uz "${mp}"
 Restart=on-failure
 RestartSec=10
 
