@@ -88,6 +88,7 @@ document.querySelectorAll('#sidebar .side-link').forEach((btn) => {
     if (btn.dataset.view === 'github-view') loadGithubStatus();
     if (btn.dataset.view === 'tunnel-view') loadTunnel();
     if (btn.dataset.view === 'db-view') loadDbView();
+    if (btn.dataset.view === 'rclone-view') loadRclone();
     if (btn.dataset.view === 'terminal-view' && window.fitAddon) setTimeout(() => window.fitAddon.fit(), 50);
   });
 });

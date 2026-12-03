@@ -169,6 +169,10 @@
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 5.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" /></svg>
         Database
       </button>
+      <button class="side-link" data-view="rclone-view">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" /></svg>
+        Cloud
+      </button>
       <button class="side-link" data-view="services-view">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 17.25v-.228a4.5 4.5 0 00-.12-1.03l-2.268-9.64a3.375 3.375 0 00-3.285-2.602H7.923a3.375 3.375 0 00-3.285 2.602l-2.268 9.64a4.5 4.5 0 00-.12 1.03v.228m19.5 0a3 3 0 01-3 3H5.25a3 3 0 01-3-3m19.5 0a3 3 0 00-3-3H5.25a3 3 0 00-3 3m16.5 0h.008v.008h-.008v-.008zm-3 0h.008v.008h-.008v-.008z" /></svg>
         Servizi
@@ -584,6 +588,98 @@
         </div>
       </div>
 
+      <div id="rclone-view" class="view hidden space-y-4">
+        <div class="mb-4"><h1 class="font-display text-3xl font-bold tracking-tight">Cloud (rclone)</h1><p class="mt-1 text-sm text-gray-500 dark:text-gray-400">OneDrive e altri archivi cloud: connessioni, cartelle e mount sul Pi.</p></div>
+
+        <div class="card">
+          <div class="panel-head">
+            <h2 class="font-display text-xl font-bold">Remote configurati</h2>
+            <button class="btn-secondary" onclick="rcLoadRemotes()">Aggiorna</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table id="rc-remotes" class="table-base">
+              <thead><tr><th>Nome</th><th>Tipo</th><th>Stato</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Lo stato dice se rclone riesce a collegarsi adesso. I token restano solo in <code>rclone.conf</code> sul Pi (permessi 600) e non vengono mai mostrati.</p>
+        </div>
+
+        <div id="rc-od-card" class="card space-y-3">
+          <h2 class="font-display text-xl font-bold">Aggiungi o rinnova OneDrive</h2>
+          <ol class="list-decimal space-y-1 pl-5 text-sm text-gray-600 dark:text-gray-300">
+            <li>Su un PC con browser e <code>rclone</code> installato esegui: <code class="rounded bg-black/10 px-1.5 py-0.5 dark:bg-white/10">rclone authorize "onedrive"</code></li>
+            <li>Accedi con l'account Microsoft nel browser che si apre.</li>
+            <li>Copia tutto il testo che rclone stampa tra <i>Paste the following</i> e <i>End paste</i> (il JSON del token) e incollalo qui sotto.</li>
+          </ol>
+          <div class="grid gap-2 sm:grid-cols-2">
+            <input id="rc-od-name" class="input" placeholder="Nome del remote" value="onedrive" />
+          </div>
+          <textarea id="rc-od-token" class="h-28 w-full rounded-lg border border-border-light bg-white p-2 font-mono text-xs text-gray-800 dark:border-border-dark dark:bg-black dark:text-gray-100" placeholder='{"access_token":"...","token_type":"Bearer","refresh_token":"...","expiry":"..."}' autocomplete="off" spellcheck="false"></textarea>
+          <details class="text-sm">
+            <summary class="cursor-pointer text-gray-500 dark:text-gray-400">Opzioni avanzate (libreria SharePoint)</summary>
+            <div class="mt-2 grid gap-2 sm:grid-cols-2">
+              <input id="rc-od-driveid" class="input" placeholder="driveId (vuoto = rilevato in automatico)" />
+              <select id="rc-od-drivetype" class="input">
+                <option value="">Tipo di drive: automatico</option>
+                <option value="personal">personal</option>
+                <option value="business">business</option>
+                <option value="documentLibrary">documentLibrary (SharePoint)</option>
+              </select>
+            </div>
+          </details>
+          <div class="flex flex-wrap items-center gap-2">
+            <button class="btn" onclick="rcSaveOnedrive()">Salva e testa</button>
+            <span id="rc-od-out" class="text-sm text-gray-500 dark:text-gray-400"></span>
+          </div>
+        </div>
+
+        <div id="rc-browse-card" class="card space-y-3">
+          <div class="panel-head">
+            <h2 class="font-display text-xl font-bold">Sfoglia un remote</h2>
+            <div class="flex items-center gap-2">
+              <select id="rc-browse-remote" class="input !w-auto" onchange="rcBrowse(this.value, '')"></select>
+              <button class="btn-secondary" onclick="rcBrowse()">Apri</button>
+            </div>
+          </div>
+          <div id="rc-browse-path" class="font-mono text-sm text-gray-500 dark:text-gray-400"></div>
+          <div id="rc-browse-list" class="max-h-72 overflow-auto"></div>
+          <button class="btn-secondary" onclick="rcUseFolder()">Usa questa cartella per il mount</button>
+        </div>
+
+        <div id="rc-mount-card" class="card space-y-3">
+          <h2 class="font-display text-xl font-bold">Mount sul Pi</h2>
+          <div class="overflow-x-auto">
+            <table id="rc-mounts" class="table-base">
+              <thead><tr><th>Remote e cartella</th><th>Montato su</th><th>Stato</th><th>Avvio</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <h3 class="pt-2 text-sm font-semibold">Nuovo mount</h3>
+          <div class="grid gap-2 sm:grid-cols-3">
+            <select id="rc-mount-remote" class="input"></select>
+            <input id="rc-mount-path" class="input" placeholder="Cartella nel remote (vuoto = tutto)" />
+            <input id="rc-mount-point" class="input font-mono" placeholder="/home/rewi/onedrive" />
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-sm">
+            <label class="flex items-center gap-1.5">Cache
+              <select id="rc-mount-cache" class="input !w-auto !py-1"><option value="writes" selected>writes (consigliata)</option><option value="full">full</option><option value="minimal">minimal</option><option value="off">off</option></select>
+            </label>
+            <label class="flex items-center gap-1.5"><input id="rc-mount-allow" type="checkbox" checked /> accessibile ad altri utenti e a Docker (--allow-other)</label>
+            <label class="flex items-center gap-1.5"><input id="rc-mount-auto" type="checkbox" checked /> avvia al boot</label>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button class="btn" onclick="rcCreateMount()">Crea e avvia mount</button>
+            <span id="rc-mount-out" class="text-sm text-gray-500 dark:text-gray-400"></span>
+          </div>
+        </div>
+
+        <div id="rc-log-card" class="card hidden space-y-2">
+          <div class="panel-head"><h2 id="rc-log-title" class="font-display text-xl font-bold">Log</h2><button class="btn-secondary !px-2 !py-1 text-xs" onclick="document.getElementById('rc-log-card').classList.add('hidden')">Chiudi</button></div>
+          <pre id="rc-log" class="max-h-72 overflow-auto whitespace-pre-wrap rounded-lg bg-black p-3 font-mono text-xs text-gray-100"></pre>
+        </div>
+      </div>
+
       <div id="services-view" class="view hidden space-y-3">
         <div class="mb-4"><h1 class="font-display text-3xl font-bold tracking-tight">Servizi di sistema</h1><p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Unità systemd · stato, caricamento e comandi.</p></div>
         <div class="card">
@@ -626,5 +722,6 @@
 <script src="https://unpkg.com/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js"></script>
 <script src="https://unpkg.com/notyf@3/notyf.min.js"></script>
 <script src="/js/app.js?v=<%= ver %>"></script>
+<script src="/js/rclone.js?v=<%= ver %>"></script>
 </body>
 </html>
