@@ -12,7 +12,9 @@ const { execFile } = require('child_process');
 const router = express.Router();
 
 const HOME = os.homedir();
-const RCLONE = process.env.RCLONE_BIN || '/usr/bin/rclone';
+// preferisce un rclone aggiornato in ~/.local/bin (quello di sistema 1.60 non scarica da OneDrive personale)
+const LOCAL_RCLONE = path.join(HOME, '.local', 'bin', 'rclone');
+const RCLONE = process.env.RCLONE_BIN || (fs.existsSync(LOCAL_RCLONE) ? LOCAL_RCLONE : '/usr/bin/rclone');
 const FUSERMOUNT = process.env.FUSERMOUNT_BIN || '/usr/bin/fusermount3';
 const CONF_PATH = process.env.RCLONE_CONFIG || path.join(HOME, '.config', 'rclone', 'rclone.conf');
 const UNIT_DIR = path.join(HOME, '.config', 'systemd', 'user');
