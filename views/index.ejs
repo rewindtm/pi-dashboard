@@ -159,6 +159,10 @@
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>
         Docker
       </button>
+      <button class="side-link" data-view="cluster-view">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5M5.25 14.25a2.25 2.25 0 01-2.25-2.25V6.75A2.25 2.25 0 015.25 4.5h13.5A2.25 2.25 0 0121 6.75V12a2.25 2.25 0 01-2.25 2.25M5.25 14.25l-.75 5.25h15l-.75-5.25M9 8.25h.008v.008H9V8.25zm3 0h.008v.008H12V8.25zm3 0h.008v.008H15V8.25z"/></svg>
+        Cluster k3s
+      </button>
       <button class="side-link" data-view="tunnel-view">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" /></svg>
         Tunnel
@@ -600,6 +604,32 @@
         </div>
       </div>
 
+      <div id="cluster-view" class="view hidden space-y-4">
+        <div class="mb-4 flex items-end justify-between gap-3">
+          <div><h1 class="font-display text-3xl font-bold tracking-tight">Cluster k3s</h1><p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Nodi, workload, pod e servizi del cluster (sola lettura, aggiornamento automatico ogni 20 secondi)</p></div>
+          <div class="flex items-center gap-2"><span id="cl-status" class="text-xs text-gray-500 dark:text-gray-400"></span><button class="btn-secondary" onclick="loadCluster()">Aggiorna</button></div>
+        </div>
+        <div id="cl-cards" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+
+        <div class="card !p-0"><div class="p-4 pb-2"><h3 class="section-title">Nodi</h3></div>
+          <div class="overflow-x-auto"><table id="cl-nodes" class="table-base"><thead><tr><th>Nodo</th><th>Stato</th><th>Ruolo</th><th>IP</th><th>Versione</th><th>Utilizzo</th><th>Età</th></tr></thead><tbody></tbody></table></div></div>
+
+        <div class="card !p-0"><div class="p-4 pb-2"><h3 class="section-title">Deployment</h3></div>
+          <div class="overflow-x-auto"><table id="cl-deploys" class="table-base"><thead><tr><th>Namespace</th><th>Nome</th><th>Repliche pronte</th><th>Immagine</th><th>Età</th></tr></thead><tbody></tbody></table></div></div>
+
+        <div class="card !p-0"><div class="p-4 pb-2"><h3 class="section-title">Pod</h3></div>
+          <div class="overflow-x-auto"><table id="cl-pods" class="table-base"><thead><tr><th>Namespace</th><th>Nome</th><th>Stato</th><th>Pronti</th><th>Riavvii</th><th>Nodo</th><th>Età</th><th></th></tr></thead><tbody></tbody></table></div></div>
+
+        <div id="cl-log-card" class="card hidden space-y-2">
+          <div class="flex items-center justify-between gap-2"><h3 id="cl-log-title" class="section-title">Log</h3>
+            <button class="btn-secondary !px-2 !py-1 text-xs" onclick="document.getElementById('cl-log-card').classList.add('hidden')">Chiudi</button></div>
+          <pre id="cl-log" class="max-h-96 overflow-auto whitespace-pre-wrap rounded-lg bg-black p-3 font-mono text-xs text-gray-100"></pre>
+        </div>
+
+        <div class="card !p-0"><div class="p-4 pb-2"><h3 class="section-title">Servizi</h3></div>
+          <div class="overflow-x-auto"><table id="cl-services" class="table-base"><thead><tr><th>Namespace</th><th>Nome</th><th>Tipo</th><th>Cluster IP</th><th>Porte</th></tr></thead><tbody></tbody></table></div></div>
+      </div>
+
       <div id="rclone-view" class="view hidden space-y-4">
         <div class="mb-4"><h1 class="font-display text-3xl font-bold tracking-tight">Cloud (rclone)</h1><p class="mt-1 text-sm text-gray-500 dark:text-gray-400">OneDrive e altri archivi cloud: connessioni, cartelle e mount sul Pi.</p></div>
 
@@ -735,5 +765,6 @@
 <script src="https://unpkg.com/notyf@3/notyf.min.js"></script>
 <script src="/js/app.js?v=<%= ver %>"></script>
 <script src="/js/rclone.js?v=<%= ver %>"></script>
+<script src="/js/cluster.js?v=<%= ver %>"></script>
 </body>
 </html>

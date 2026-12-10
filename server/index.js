@@ -20,6 +20,7 @@ const disksRoutes = require('./routes/disks');
 const dockerRoutes = require('./routes/docker');
 const piholeRoutes = require('./routes/pihole');
 const rcloneRoutes = require('./routes/rclone');
+const clusterRoutes = require('./routes/cluster');
 
 if (!process.env.DASHBOARD_TOKEN) {
   console.error('DASHBOARD_TOKEN non impostato. Copia .env.example in .env e imposta un token.');
@@ -56,6 +57,7 @@ app.use('/api/disks', httpAuth, disksRoutes);
 app.use('/api/docker', httpAuth, dockerRoutes);
 app.use('/api/pihole', httpAuth, piholeRoutes);
 app.use('/api/rclone', httpAuth, rcloneRoutes);
+app.use('/api/cluster', httpAuth, clusterRoutes);
 
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: '/ws/terminal' });
