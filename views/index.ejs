@@ -118,16 +118,25 @@
 </head>
 <body class="bg-surface-light dark:bg-surface-dark text-gray-800 dark:text-gray-100">
 
-<div id="login" class="flex h-screen flex-col items-center justify-center gap-3">
-  <div class="mb-2 flex items-center gap-2 font-display text-3xl font-semibold uppercase tracking-wider">
-    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-white">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M15.75 3v1.5M3 8.25h1.5M3 15.75h1.5M19.5 8.25H21M19.5 15.75H21M8.25 19.5V21M15.75 19.5V21M6.75 6.75h10.5v10.5H6.75V6.75Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75h4.5v4.5h-4.5v-4.5Z" /></svg>
-    </span>
-    Pi Dashboard
+<div id="login" class="flex min-h-screen items-center justify-center bg-surface-light p-4 dark:bg-surface-dark">
+  <div class="w-full max-w-sm">
+    <div class="mb-6 flex flex-col items-center gap-3 text-center">
+      <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-white shadow-lg shadow-accent/30"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M15.75 3v1.5M3 8.25h1.5M3 15.75h1.5M19.5 8.25H21M19.5 15.75H21M8.25 19.5V21M15.75 19.5V21M6.75 6.75h10.5v10.5H6.75V6.75Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75h4.5v4.5h-4.5v-4.5Z" /></svg></span>
+      <div>
+        <div class="font-display text-3xl font-semibold tracking-wide">Pi Dashboard</div>
+        <div class="mt-0.5 text-sm text-gray-500 dark:text-gray-400">Accedi per gestire il tuo Raspberry Pi</div>
+      </div>
+    </div>
+    <div class="card space-y-4 !p-6">
+      <div>
+        <label for="token-input" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Token di accesso</label>
+        <input id="token-input" type="password" placeholder="Inserisci il token" autocomplete="current-password" class="input" />
+      </div>
+      <button class="btn w-full justify-center !py-2" onclick="login()">Accedi</button>
+      <div id="login-error" class="min-h-[1.25rem] text-center text-sm text-red-500"></div>
+    </div>
+    <div class="mt-4 text-center text-xs text-gray-400 dark:text-gray-500">Connessione protetta · accesso riservato</div>
   </div>
-  <input id="token-input" type="password" placeholder="Token di accesso" class="input w-72" />
-  <button class="btn" onclick="login()">Accedi</button>
-  <div id="login-error" class="text-sm text-red-500"></div>
 </div>
 
 <div id="app" class="hidden h-screen flex">
