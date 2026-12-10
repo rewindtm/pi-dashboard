@@ -281,8 +281,8 @@ function drawHistoryChart() {
     ctx.stroke();
   }
 
-  drawLine(history.cpu, '#0ca678');
-  drawLine(history.ram, '#3b82f6');
+  drawLine(history.cpu, '#1f6feb');
+  drawLine(history.ram, '#14b8a6');
 }
 
 window.addEventListener('resize', drawHistoryChart);

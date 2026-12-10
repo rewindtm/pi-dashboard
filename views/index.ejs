@@ -20,12 +20,12 @@
           display: ['"Barlow Condensed"', 'Barlow', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         },
         colors: {
-          accent: { DEFAULT: '#0ca678', light: '#12b886', dark: '#099268' },
-          surface: { light: '#f4f6f8', dark: '#0e1318' },
-          panel: { light: '#ffffff', dark: '#171d24' },
-          border: { light: '#e2e5ea', dark: '#303b45' },
-          sidebar: '#11171d',
-          'sidebar-hover': '#1e262e',
+          accent: { DEFAULT: '#1f6feb', light: '#4c8dff', dark: '#1a5fd0' },
+          surface: { light: '#f4f6f9', dark: '#0b1220' },
+          panel: { light: '#ffffff', dark: '#111a2b' },
+          border: { light: '#e3e8ef', dark: '#1e2a40' },
+          sidebar: '#0f1a2b',
+          'sidebar-hover': '#15233b',
         },
       },
     },
@@ -37,7 +37,7 @@
   @layer base {
     /* Barlow è stretto: base leggermente più grande per mantenere la leggibilità. */
     html {
-      font-size: 16.5px;
+      font-size: 15.5px;
     }
     body {
       @apply bg-surface-light font-sans text-gray-800 antialiased dark:bg-surface-dark dark:text-gray-100;
@@ -48,14 +48,14 @@
   }
   @layer components {
     .btn {
-      @apply inline-flex items-center gap-1.5 rounded-lg border border-transparent bg-accent px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-50;
+      @apply inline-flex items-center gap-1.5 rounded-md border border-transparent bg-accent px-3 py-1.5 text-sm font-medium text-white transition hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-50;
     }
     .section-title {
-      @apply text-base font-semibold tracking-tight text-gray-800 dark:text-gray-100;
+      @apply text-[15px] font-semibold text-gray-800 dark:text-gray-100;
     }
     .section-title::before {
       content: '';
-      @apply mr-2 inline-block h-3.5 w-1 rounded-sm bg-accent align-[-2px];
+      display: none;
     }
     .btn-secondary {
       @apply btn border-border-light bg-white text-gray-700 hover:bg-gray-50 dark:border-border-dark dark:bg-panel-dark dark:text-gray-200 dark:hover:bg-white/5;
@@ -64,7 +64,7 @@
       @apply btn bg-red-600 hover:bg-red-500;
     }
     .card {
-      @apply rounded-xl border border-border-light bg-panel-light p-4 shadow-sm dark:border-border-dark dark:bg-panel-dark dark:shadow-none;
+      @apply rounded-lg border border-border-light bg-panel-light p-4 shadow-sm dark:border-border-dark dark:bg-panel-dark dark:shadow-none;
     }
     .stat-card {
       @apply card flex items-center gap-3;
@@ -73,13 +73,13 @@
       @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-white;
     }
     .input {
-      @apply w-full rounded-lg border border-border-light bg-white px-3 py-2 text-sm text-gray-800 placeholder:text-gray-400 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent dark:border-border-dark dark:bg-black/40 dark:text-gray-100 dark:placeholder:text-gray-500;
+      @apply w-full rounded-md border border-border-light bg-white px-3 py-2 text-sm text-gray-800 placeholder:text-gray-400 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent dark:border-border-dark dark:bg-black/40 dark:text-gray-100 dark:placeholder:text-gray-500;
     }
     .side-link {
-      @apply flex w-full items-center gap-3 rounded-md border-l-[3px] border-transparent px-3.5 py-2.5 text-left text-sm font-medium text-gray-400 transition hover:bg-sidebar-hover hover:text-white;
+      @apply relative flex w-full items-center gap-3 rounded-md border-l-[3px] border-transparent px-3 py-2 text-left text-sm font-medium text-[#aebbd0] transition hover:bg-sidebar-hover hover:text-white;
     }
     .side-link.active {
-      @apply border-accent bg-[#163b30] text-[#86efbf];
+      @apply border-accent-light bg-[#1b2d4b] text-white;
     }
     .side-link svg {
       @apply h-5 w-5 shrink-0;
@@ -88,24 +88,32 @@
       @apply w-full border-collapse text-sm;
     }
     .table-base th {
-      @apply border-b border-border-light px-2 py-1.5 text-left text-xs font-medium text-gray-500 dark:border-border-dark dark:text-gray-400;
+      @apply border-b border-border-light bg-gray-50 px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:border-border-dark dark:bg-white/[0.03] dark:text-gray-400;
     }
     .table-base td {
-      @apply border-b border-border-light px-2 py-2.5 dark:border-border-dark;
+      @apply border-b border-border-light px-3 py-2.5 dark:border-border-dark;
     }
     .badge {
-      @apply inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-semibold text-gray-600 dark:bg-white/10 dark:text-gray-300;
+      @apply inline-flex items-center gap-1.5 rounded bg-gray-100 px-2 py-0.5 text-[11.5px] font-semibold text-gray-600 dark:bg-white/10 dark:text-gray-300;
     }
-    .badge-ok { @apply bg-green-100 text-green-700 dark:bg-[#163b30] dark:text-[#86efbf]; }
+    .badge-ok { @apply bg-emerald-50 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300; }
     .badge-alert { @apply bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300; }
     .badge-warn { @apply bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300; }
     .panel-head { @apply mb-3 flex flex-wrap items-center justify-between gap-2; }
-    .big-value { @apply font-display text-3xl font-bold leading-tight; }
+    .big-value { @apply text-[26px] font-semibold leading-tight tracking-tight; }
+    .table-base tbody tr:hover { @apply bg-gray-50 dark:bg-white/[0.03]; }
     details[open] > summary .chev { transform: rotate(180deg); }
     .icon-btn {
-      @apply flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-white/5;
+      @apply flex h-9 w-9 items-center justify-center rounded-md text-gray-500 transition hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-white/5;
     }
   }
+</style>
+<style>
+  /* Titoli pagina enterprise: Barlow Condensed, peso medio, dimensione contenuta */
+  #app main h1 { font-size: 1.75rem !important; font-weight: 600 !important; letter-spacing: .01em; line-height: 1.2; }
+  #app main h1 + p { font-size: .9rem; }
+  .nav-group { padding: 14px 12px 5px; font-size: 10.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: #5d6e8b; }
+  .nav-group:first-child { padding-top: 4px; }
 </style>
 </head>
 <body class="bg-surface-light dark:bg-surface-dark text-gray-800 dark:text-gray-100">
@@ -133,25 +141,48 @@
       <span class="text-lg font-bold tracking-tight">Pi Dashboard</span>
     </div>
     <nav class="flex-1 space-y-1 overflow-y-auto px-2 py-2">
+      <div class="nav-group">Monitoraggio</div>
       <button class="side-link active" data-view="system-view">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75" /></svg>
         Home
-      </button>
-      <button class="side-link" data-view="terminal-view">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3M4.5 4.5h15a1.5 1.5 0 011.5 1.5v12a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18V6a1.5 1.5 0 011.5-1.5z" /></svg>
-        Terminale
       </button>
       <button class="side-link" data-view="disks-view">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z" /></svg>
         Dischi
       </button>
+      <button class="side-link" data-view="services-view">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 17.25v-.228a4.5 4.5 0 00-.12-1.03l-2.268-9.64a3.375 3.375 0 00-3.285-2.602H7.923a3.375 3.375 0 00-3.285 2.602l-2.268 9.64a4.5 4.5 0 00-.12 1.03v.228m19.5 0a3 3 0 01-3 3H5.25a3 3 0 01-3-3m19.5 0a3 3 0 00-3-3H5.25a3 3 0 00-3 3m16.5 0h.008v.008h-.008v-.008zm-3 0h.008v.008h-.008v-.008z" /></svg>
+        Servizi
+      </button>
+      <div class="nav-group">Infrastruttura</div>
       <button class="side-link" data-view="docker-view">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>
         Docker
       </button>
+      <button class="side-link" data-view="tunnel-view">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" /></svg>
+        Tunnel
+      </button>
       <button class="side-link" data-view="wifi-view">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856a9.75 9.75 0 0113.788 0M1.924 8.674a14.25 14.25 0 0120.152 0M12 18.75h.008v.008H12v-.008z" /></svg>
         WiFi
+      </button>
+      <button class="side-link" data-view="rclone-view">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" /></svg>
+        Cloud
+      </button>
+      <button class="side-link" data-view="db-view">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 5.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" /></svg>
+        Database
+      </button>
+      <div class="nav-group">Gestione</div>
+      <button class="side-link" data-view="terminal-view">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3M4.5 4.5h15a1.5 1.5 0 011.5 1.5v12a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18V6a1.5 1.5 0 011.5-1.5z" /></svg>
+        Terminale
+      </button>
+      <button class="side-link" data-view="files-view">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-19.5 0v6a2.25 2.25 0 002.25 2.25h15a2.25 2.25 0 002.25-2.25v-6m-19.5 0h19.5M4.5 9.75V6.108c0-1.135.845-2.098 1.976-2.192.373-.03.748-.057 1.123-.08M9.75 3.75c1.32 0 2.634.06 3.933.176a2.25 2.25 0 011.5.795l1.245 1.53h4.128a2.25 2.25 0 012.25 2.25v.75" /></svg>
+        File
       </button>
       <button class="side-link" data-view="updates-view">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
@@ -160,26 +191,6 @@
       <button class="side-link" data-view="github-view">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3v11.25m0 0a3 3 0 103 3 3 3 0 00-3-3zm0 0A9 9 0 0015 6m3 0a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
         GitHub
-      </button>
-      <button class="side-link" data-view="tunnel-view">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" /></svg>
-        Tunnel
-      </button>
-      <button class="side-link" data-view="db-view">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 5.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" /></svg>
-        Database
-      </button>
-      <button class="side-link" data-view="rclone-view">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" /></svg>
-        Cloud
-      </button>
-      <button class="side-link" data-view="services-view">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 17.25v-.228a4.5 4.5 0 00-.12-1.03l-2.268-9.64a3.375 3.375 0 00-3.285-2.602H7.923a3.375 3.375 0 00-3.285 2.602l-2.268 9.64a4.5 4.5 0 00-.12 1.03v.228m19.5 0a3 3 0 01-3 3H5.25a3 3 0 01-3-3m19.5 0a3 3 0 00-3-3H5.25a3 3 0 00-3 3m16.5 0h.008v.008h-.008v-.008zm-3 0h.008v.008h-.008v-.008z" /></svg>
-        Servizi
-      </button>
-      <button class="side-link" data-view="files-view">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-19.5 0v6a2.25 2.25 0 002.25 2.25h15a2.25 2.25 0 002.25-2.25v-6m-19.5 0h19.5M4.5 9.75V6.108c0-1.135.845-2.098 1.976-2.192.373-.03.748-.057 1.123-.08M9.75 3.75c1.32 0 2.634.06 3.933.176a2.25 2.25 0 011.5.795l1.245 1.53h4.128a2.25 2.25 0 012.25 2.25v.75" /></svg>
-        File
       </button>
     </nav>
     <div class="border-t border-white/10 p-3 text-xs text-gray-500">Pi Dashboard · <span id="sidebar-host" class="font-mono"></span></div>
@@ -190,12 +201,13 @@
       <button class="icon-btn lg:hidden" onclick="toggleSidebar(true)" aria-label="Apri menu">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" /></svg>
       </button>
-      <h1 id="hostname" class="flex-1 truncate text-lg font-semibold tracking-tight text-gray-800 dark:text-gray-100">Home</h1>
+      <div class="flex-1 truncate text-sm text-gray-500 dark:text-gray-400"><span class="font-mono" id="crumb-host">pi5</span> <span class="mx-1 text-gray-300 dark:text-gray-600">/</span> <b id="hostname" class="font-semibold text-gray-800 dark:text-gray-100">Home</b></div>
+      <span class="hidden items-center gap-1.5 rounded-full border border-border-light bg-gray-50 px-2.5 py-0.5 text-xs text-gray-500 dark:border-border-dark dark:bg-white/[0.03] dark:text-gray-400 sm:inline-flex"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>Online</span>
       <button id="theme-toggle" class="icon-btn" onclick="toggleTheme()" aria-label="Cambia tema">
         <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5 hidden"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-6.364-.386 1.591-1.591M3 12h2.25m.386-6.364 1.591 1.591M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
         <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5 hidden"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
       </button>
-      <button class="btn-secondary !px-3 !py-1.5 text-sm" onclick="powerAction('reboot')">Riavvia</button>
+      <button class="btn-secondary !px-3 !py-1 text-sm" onclick="powerAction('reboot')">Riavvia</button>
       <button class="btn-danger !px-3 !py-1.5 text-sm" onclick="powerAction('shutdown')">Spegni</button>
       <button class="btn-secondary !px-3 !py-1.5 text-sm" onclick="logout()">Esci</button>
     </header>
