@@ -78,6 +78,7 @@ document.querySelectorAll('#sidebar .side-link').forEach((btn) => {
     document.getElementById('hostname').textContent = btn.textContent.trim();
     document.getElementById(btn.dataset.view).classList.remove('hidden');
     toggleSidebar(false);
+    busyUntilIdle('Caricamento ' + btn.textContent.trim() + '…', { 'disks-view': 'searching', 'docker-view': 'composing', 'tunnel-view': 'connecting', 'wifi-view': 'listening', 'rclone-view': 'weaving', 'cluster-view': 'connecting' }[btn.dataset.view] || 'working');
     if (btn.dataset.view === 'system-view') loadSystem();
     if (btn.dataset.view === 'services-view') loadServices();
     if (btn.dataset.view === 'files-view') loadFiles('');
