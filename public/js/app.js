@@ -469,7 +469,7 @@ async function loadDocker() {
 async function loadDockerProjects() {
   const tbody = document.querySelector('#docker-projects-table tbody');
   try {
-    const { projects } = await dockerApi('projects');
+    const [{ projects }, k3s] = await Promise.all([dockerApi('projects'), clMatchProjects()]);
     tbody.innerHTML = projects
       .map((p) => {
         const n = jsArg(p.name);
@@ -479,14 +479,16 @@ async function loadDockerProjects() {
           <td>${esc(p.name)}</td>
           <td>${esc(p.status)}</td>
           <td class="font-mono text-xs">${esc(dir)}</td>
+          <td>${clProjectCell(p, k3s)}</td>
           <td class="flex flex-wrap gap-1">
             ${btn('up', 'Avvia', 'btn')} ${btn('stop', 'Ferma')} ${btn('restart', 'Riavvia')} ${btn('upbuild', 'Build e avvia')} ${btn('pull', 'Aggiorna immagini')}
             <button class="btn-secondary !px-2 !py-1 text-xs" onclick="dockerProjectLogs(${n})">Log</button>
+            ${clProjectButton(p, k3s)}
             ${btn('down', 'Spegni e rimuovi', 'btn-danger')}
           </td>
         </tr>`;
       })
-      .join('') || '<tr><td colspan="4" class="text-gray-500 dark:text-gray-400">Nessun progetto Compose</td></tr>';
+      .join('') || '<tr><td colspan="5" class="text-gray-500 dark:text-gray-400">Nessun progetto Compose</td></tr>';
   } catch (err) {
     tbody.innerHTML = '<tr><td colspan="4">Errore: ' + esc(err.message) + '</td></tr>';
   }

@@ -299,7 +299,7 @@
             <h3 class="mb-2 section-title">Progetti Compose</h3>
             <div class="card overflow-x-auto !p-0">
               <table id="docker-projects-table" class="table-base">
-                <thead><tr><th>Progetto</th><th>Stato</th><th>Cartella</th><th>Azioni</th></tr></thead>
+                <thead><tr><th>Progetto</th><th>Stato</th><th>Cartella</th><th>k3s</th><th>Azioni</th></tr></thead>
                 <tbody></tbody>
               </table>
             </div>
@@ -615,7 +615,7 @@
 
       <div id="cluster-view" class="view hidden space-y-4">
         <div class="mb-4 flex items-end justify-between gap-3">
-          <div><h1 class="font-display text-3xl font-bold tracking-tight">Cluster k3s</h1><p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Nodi, workload, pod e servizi del cluster (sola lettura, aggiornamento automatico ogni 20 secondi)</p></div>
+          <div><h1 class="font-display text-3xl font-bold tracking-tight">Cluster k3s</h1><p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Nodi, workload, pod e servizi del cluster (aggiornamento automatico ogni 20 secondi)</p></div>
           <div class="flex items-center gap-2"><span id="cl-status" class="text-xs text-gray-500 dark:text-gray-400"></span><button class="btn-secondary" onclick="loadCluster()">Aggiorna</button></div>
         </div>
         <div id="cl-cards" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>

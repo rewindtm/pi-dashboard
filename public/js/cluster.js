@@ -96,3 +96,50 @@ async function clLog(ns, name) {
   }
   box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
+
+// ------------------------------------------------ integrazione con i progetti Docker
+// Abbina un progetto Compose a un deployment k3s (rewindtm_nome-app -> nome) e mostra se è già attivo.
+function clNormName(n) {
+  return String(n).toLowerCase().replace(/^rewindtm[_-]/, '').replace(/[-_]app$/, '');
+}
+
+async function clMatchProjects() {
+  try { return await clApi('/match'); } catch { return null; }
+}
+
+function clProjectCell(project, match) {
+  if (!match) return '<span class="text-xs text-gray-400">n/d</span>';
+  const key = clNormName(project.name);
+  const dep = match.deployments.find((d) => d.name === key);
+  const dockerUp = /running/i.test(project.status || '');
+  if (dep && dep.ready > 0) {
+    return clBadge('Attivo su k3s', 'badge-ok') + '<div class="mt-1 text-xs text-gray-500 dark:text-gray-400">' + esc(dep.ready + '/' + dep.desired) + ' · ' + esc(dep.nodes.join(', ') || '—') + '</div>' +
+      (dockerUp ? '<div class="mt-1">' + clBadge('Attivo anche in Docker', 'badge-warn') + '</div>' : '');
+  }
+  if (dep) return clBadge('Su k3s fermo', 'badge-warn') + '<div class="mt-1 text-xs text-gray-500 dark:text-gray-400">' + esc(dep.ready + '/' + dep.desired) + ' repliche</div>';
+  if (match.manifests.includes(key)) return clBadge('Manifest disponibile', 'badge');
+  return '<span class="text-xs text-gray-400">non su k3s</span>';
+}
+
+function clProjectButton(project, match) {
+  if (!match) return '';
+  const key = clNormName(project.name);
+  const dep = match.deployments.find((d) => d.name === key);
+  if (dep && dep.ready > 0) return '<button class="btn-secondary !px-2 !py-1 text-xs" disabled title="Già in esecuzione su k3s">Già su k3s</button>';
+  if (!dep && !match.manifests.includes(key)) return '';
+  const dockerUp = /running/i.test(project.status || '');
+  return '<button class="btn-secondary !px-2 !py-1 text-xs" onclick="clStartProject(' + jsArg(key) + ', ' + dockerUp + ')">Avvia su k3s</button>';
+}
+
+async function clStartProject(name, dockerUp) {
+  if (dockerUp && !confirm('Il progetto è già attivo in Docker. Avviarlo anche su k3s può creare conflitti di porte e dati. Continuare?')) return;
+  try {
+    const res = await fetch('/api/cluster/start', { method: 'POST', headers: { ...authHeaders(), 'Content-Type': 'application/json' }, body: JSON.stringify({ name }) });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(d.error || d.message || 'errore ' + res.status);
+    notyf.success(name + ': ' + (d.message || 'avviato'));
+    setTimeout(loadDockerProjects, 4000);
+  } catch (err) {
+    notyf.error(err.message);
+  }
+}
