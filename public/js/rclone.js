@@ -24,7 +24,7 @@ async function loadRclone() {
 // ---------------------------------------------------------------- remote
 async function rcLoadRemotes() {
   const tbody = document.querySelector('#rc-remotes tbody');
-  tbody.innerHTML = '<tr><td colspan="4">Caricamento...</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="4">' + orbHtml() + '</td></tr>';
   try {
     const d = await rcApi('GET', '/remotes');
     rcRemotes = d.remotes;
@@ -122,7 +122,7 @@ async function rcBrowse(remote, path) {
   const list = document.getElementById('rc-browse-list');
   const crumb = document.getElementById('rc-browse-path');
   crumb.textContent = remote + ':/' + rcBrowseState.path;
-  list.innerHTML = '<div class="text-sm text-gray-500 dark:text-gray-400">Caricamento...</div>';
+  list.innerHTML = '<div class="text-sm text-gray-500 dark:text-gray-400">' + orbHtml() + '</div>';
   try {
     const d = await rcApi('GET', '/browse?remote=' + encodeURIComponent(remote) + '&path=' + encodeURIComponent(rcBrowseState.path));
     const up = rcBrowseState.path ? `<li><button class="text-accent hover:underline" onclick="rcBrowse(${jsArg(remote)}, ${jsArg(rcBrowseState.path.split('/').slice(0, -1).join('/'))})">.. (su)</button></li>` : '';

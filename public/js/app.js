@@ -290,7 +290,7 @@ window.addEventListener('resize', drawHistoryChart);
 
 async function loadServices() {
   const tbody = document.querySelector('#services-table tbody');
-  tbody.innerHTML = '<tr><td colspan="5">Caricamento...</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="5">' + orbHtml() + '</td></tr>';
   try {
     const res = await fetch('/api/services', { headers: authHeaders() });
     const d = await res.json();
@@ -781,7 +781,7 @@ const DISK_FS_LABELS = {
 
 async function loadDisks() {
   const list = document.getElementById('disks-list');
-  if (!list.children.length) list.innerHTML = '<div class="card text-sm">Caricamento...</div>';
+  if (!list.children.length) list.innerHTML = '<div class="card text-sm">' + orbHtml() + '</div>';
   try {
     const res = await fetch('/api/disks', { headers: authHeaders() });
     const d = await res.json();
@@ -1186,7 +1186,7 @@ function setReposRefreshing(on) {
 
 async function loadRepos() {
   const tbody = document.querySelector('#repos-table tbody');
-  if (!githubRepos.length) tbody.innerHTML = '<tr><td colspan="5">Caricamento...</td></tr>';
+  if (!githubRepos.length) tbody.innerHTML = '<tr><td colspan="5">' + orbHtml() + '</td></tr>';
   try {
     const res = await fetch('/api/github/repos', { headers: authHeaders() });
     const d = await res.json();
@@ -1358,7 +1358,7 @@ async function openAppDetail(id) {
   document.getElementById('app-detail-install-out').textContent = '';
   document.getElementById('app-detail-git').innerHTML = gitInfoHtml(id);
   document.getElementById('app-detail-logs').textContent = '';
-  document.getElementById('app-detail-sys').innerHTML = '<div class="text-sm text-gray-500 dark:text-gray-400">Caricamento...</div>';
+  document.getElementById('app-detail-sys').innerHTML = '<div class="text-sm text-gray-500 dark:text-gray-400">' + orbHtml() + '</div>';
 
   await loadApps();
   if (currentAppDetailId !== id) return;
@@ -1855,7 +1855,7 @@ const dbTablesCache = {};
 
 async function loadDatabases() {
   const tbody = document.querySelector('#db-table tbody');
-  tbody.innerHTML = '<tr><td colspan="4">Caricamento...</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="4">' + orbHtml() + '</td></tr>';
   try {
     const res = await fetch('/api/db', { headers: authHeaders() });
     const d = await res.json();

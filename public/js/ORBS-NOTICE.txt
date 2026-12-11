@@ -1,0 +1,2 @@
+orbs.js: bundle del solo motore di "thinking-orbs" (c) Jakub Antalik, licenza MIT
+https://github.com/Jakubantalik/thinking-orbs  (versione 0.3.1, copiato dal progetto POSTE POLIS)
